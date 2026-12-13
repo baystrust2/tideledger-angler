@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideledger Angler — 72 Fish, 8 Waters, 36 Quests, 24 Gear &amp; 6 Derbies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="title-block">
+    <div id="game-title">TIDELEDGER ANGLER</div>
+    <div id="game-subtitle">72 fish · 8 waters · 36 quests · 24 gear · 6 derbies</div>
+  </div>
+  <div class="hud-chip" id="hud-day">Day 1</div>
+  <div class="hud-chip" id="hud-time">Dawn</div>
+  <div class="hud-chip gold" id="hud-coins">40 coins</div>
+  <div class="hud-chip" id="hud-catches">Catches today: 0</div>
+  <div class="hud-chip gold" id="hud-worth">Day worth: 0 coins</div>
+  <div class="hud-chip" id="hud-species">Species logged: 0/72</div>
+  <div id="level-block">
+    <div id="hud-level">Lv 1</div>
+    <div id="xp-track"><div id="hud-xp-fill"></div></div>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="stage">
+    <canvas id="game-canvas" width="960" height="540"></canvas>
+    <div id="catch-card" style="display:none">
+      <div id="catch-title">Caught!</div>
+      <div id="catch-name">Fish</div>
+      <div id="catch-meta"></div>
+      <div id="catch-blurb"></div>
+      <div id="catch-day"></div>
+      <button id="catch-close">Keep fishing</button>
+    </div>
+    <div id="under-stage">
+      <div id="power-box">
+        <div class="meter-label">Cast power (sweet spot ~78%)</div>
+        <div class="meter-track"><div id="power-fill"></div><div class="sweet-spot"></div></div>
+      </div>
+      <div id="tension-box" style="display:none">
+        <div class="meter-label" id="fight-fish">Fish</div>
+        <div class="meter-track tension-track">
+          <div class="tension-green"></div>
+          <div id="tension-needle"></div>
+        </div>
+        <div class="meter-label">Reel progress</div>
+        <div class="meter-track"><div id="distance-fill"></div></div>
+      </div>
+      <div id="message">Hold SPACE or the mouse to charge a cast, release to throw.</div>
+      <div id="controls">
+        <button id="btn-cast">Cast / Strike (Space)</button>
+        <button id="btn-sell">Sell creel (S)</button>
+        <button id="btn-shop">Tackle shop (B)</button>
+        <button id="btn-log">Log book (L)</button>
+        <button id="btn-day">Sleep → next day (N)</button>
+        <button id="btn-sound">Sound (M)</button>
+      </div>
+      <div id="help">Hold SPACE/mouse: charge cast &amp; reel · Release: throw / ease off · Strike on the splash · Reel on rests, ease on runs &amp; jumps · Keys 1–8: waters · ←/→: change water</div>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <div class="panel" id="log-panel">
+      <div class="panel-head">Catch Log</div>
+      <div id="catch-log"></div>
+      <div id="creel-line"></div>
+    </div>
+    <div class="panel" id="waters-panel">
+      <div class="panel-head">Waters (8)</div>
+      <div id="waters"></div>
+      <div id="water-blurb"></div>
+    </div>
+    <div class="panel" id="quest-panel">
+      <div class="panel-head" id="quest-head">Quests 0/36</div>
+      <div id="quests"></div>
+    </div>
+    <div class="panel" id="derby-panel">
+      <div id="derby-box"></div>
+    </div>
+  </aside>
+</main>
+
+<div id="shop-panel" class="overlay" style="display:none">
+  <div class="overlay-head"><span>Tackle Shop — 24 gear</span><button id="shop-close">Close (B)</button></div>
+  <div id="shop-coins"></div>
+  <div id="shop-grid"></div>
+</div>
+
+<div id="logbook-panel" class="overlay" style="display:none">
+  <div class="overlay-head"><span id="logbook-head">Log Book — 0/72 species</span><button id="logbook-close">Close (L)</button></div>
+  <div id="logbook-grid"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
